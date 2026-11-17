@@ -7,10 +7,10 @@ class Program:
             'dvd': lambda s: DVDState(s),
         })
         self.stateMachine.change('pika')
-        self.taha = "I love hoda"
+        
     
     def update(self, dt):
-        print(self.taha)
+    
         if keyboard.wasPressed('\x1b'): glutLeaveMainLoop()
         self.stateMachine.update(dt)
 
