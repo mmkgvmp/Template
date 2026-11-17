@@ -1,0 +1,6 @@
+{
+    "code-runner.executorMap": {
+        "python": "cd \"$workspaceRoot\" && python.exe main.py"
+    },
+    "code-runner.saveAllFilesBeforeRun": true
+}
