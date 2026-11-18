@@ -1,4 +1,4 @@
-from Utils.BaseState import BaseState
+from Utils.classes.BaseState import BaseState
 
 class StateMachine:
     def __init__(self, states):

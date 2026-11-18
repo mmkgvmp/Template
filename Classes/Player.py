@@ -1,4 +1,4 @@
-from Utils import graphics
+from Utils.modules import graphics
 from Dependencies import *
 import random
 
