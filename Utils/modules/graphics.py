@@ -24,7 +24,6 @@ def circle(cx, cy, r):
     glEnd()
     
 def polygon(verticies):
-    glColor3f(*color)
     glBegin(GL_POLYGON)
     for vx, vy in verticies:
         glVertex2f(vx, vy)
