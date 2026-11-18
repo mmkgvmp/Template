@@ -1,7 +1,7 @@
 from OpenGL.GL import *
+import math
 
-def rectangle(x, y, width, height, color = [1, 1, 1, 1]):
-    glColor4f(*color)
+def rectangle(x, y, width, height):
     glBegin(GL_QUADS)
     
     glVertex2f(x, y)
@@ -11,6 +11,25 @@ def rectangle(x, y, width, height, color = [1, 1, 1, 1]):
     
     glEnd()
 
+def circle(cx, cy, r):
+    glBegin(GL_TRIANGLE_FAN)
+    
+    glVertex2f(cx, cy)
+    for i in range(101):
+        a = i*2*math.pi/100
+        x = cx + r*math.cos(a)
+        y = cy + r*math.sin(a)
+        glVertex2f(x, y)
+
+    glEnd()
+    
+def polygon(verticies):
+    glColor3f(*color)
+    glBegin(GL_POLYGON)
+    for vx, vy in verticies:
+        glVertex2f(vx, vy)
+    glEnd()
+    
 def draw(texture, x, y):
     glEnable(GL_TEXTURE_2D)
     glBindTexture(GL_TEXTURE_2D, texture.id)

@@ -22,4 +22,6 @@ class PikaState(BaseState):
             self.pikaX -= 5
     
     def render(self):
-        graphics.draw(self.pika, self.pikaX, self.pikaY)
+        # graphics.circle(WIN_WIDTH/2+50, WIN_HEIGHT/2, 20)
+        graphics.circleO(WIN_WIDTH/2-50, WIN_HEIGHT/2, 20)
+        # graphics.draw(self.pika, self.pikaX, self.pikaY)
