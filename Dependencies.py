@@ -10,11 +10,11 @@ keysPressed = set()
 keysReleased = set()
 keysDown = set()
 
-from Utils.modules import graphics
-from Utils.modules import keyboard
-from Utils.classes.StateMachine import StateMachine
+from Utils.modules import graphics, keyboard
+
 from Utils.classes.Texture import Texture
 
+from Utils.classes.StateMachine import StateMachine
 from Utils.classes.BaseState import BaseState
 
 from States.PikaState import PikaState
