@@ -6,7 +6,7 @@ def init():
     global program
     glMatrixMode(GL_PROJECTION)
     glLoadIdentity()
-    gluOrtho2D(0, WIN_WIDTH, 0, WIN_HEIGHT)
+    gluOrtho2D(0, WIN_WIDTH, WIN_HEIGHT, 0)
     
     dummy_tex = glGenTextures(1)
     glBindTexture(GL_TEXTURE_2D, dummy_tex)
