@@ -15,11 +15,19 @@ keysPressed = set()
 keysReleased = set()
 keysDown = set()
 
-from Utils.modules import graphics, keyboard, physics
+GRAVITY = 0.24
 
-from Utils.classes.Texture import Texture
-from Utils.classes.StateMachine import StateMachine
+from Utils.modules.z_modules import *
+from Utils.classes.z_classes import *
 
-from Utils.classes.BaseState import BaseState
+textures = None
+
+from Classes.Bird import Bird
 from States.PlayState import PlayState
 
+
+def initTextures():
+    return {
+        'ground' :          Texture("Graphics/ground.png"),
+        'background' :      Texture("Graphics/background/background.png"),
+    }
