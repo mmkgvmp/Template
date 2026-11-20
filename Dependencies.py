@@ -1,7 +1,9 @@
-SCALE = 2
+SCALE = 3
 
-VIR_WIDTH, VIR_HEIGHT = 180, 320
+VIR_WIDTH, VIR_HEIGHT = 144, 256 
 WIN_WIDTH, WIN_HEIGHT = VIR_WIDTH*SCALE, VIR_HEIGHT*SCALE
+
+import math
 
 from OpenGL.GL import *
 from OpenGL.GLU import *
@@ -16,11 +18,8 @@ keysDown = set()
 from Utils.modules import graphics, keyboard, physics
 
 from Utils.classes.Texture import Texture
-
 from Utils.classes.StateMachine import StateMachine
+
 from Utils.classes.BaseState import BaseState
-
-from Classes.Player import Player
-
 from States.PlayState import PlayState
 

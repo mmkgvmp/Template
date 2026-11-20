@@ -1,7 +1,8 @@
 from OpenGL.GL import *
 import math
 
-def rectangle(x, y, width, height):
+def rectangle(x, y, width, height, color=[1, 1, 1]):
+    glColor3f(*color)
     glBegin(GL_QUADS)
     
     glVertex2f(x, y)
@@ -37,10 +38,10 @@ def draw(texture, x, y):
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)
     
     glBegin(GL_QUADS)
-    glTexCoord2f(0.0, 0.0); glVertex2f(x, y+texture.height)  # Bottom-left
-    glTexCoord2f(1.0, 0.0); glVertex2f(x+texture.width, y+texture.height)  # Bottom-right
-    glTexCoord2f(1.0, 1.0); glVertex2f(x+texture.width, y)  # Top-right
-    glTexCoord2f(0.0, 1.0); glVertex2f(x, y)  # Top-left
+    glTexCoord2f(0.0, 0.0); glVertex2f(x, y)  # Top-left
+    glTexCoord2f(1.0, 0.0); glVertex2f(x+texture.width, y)  # Top-right
+    glTexCoord2f(1.0, 1.0); glVertex2f(x+texture.width, y+texture.height)  # Bottom-right
+    glTexCoord2f(0.0, 1.0); glVertex2f(x, y+texture.height)  # Bottom-left
     glEnd()
 
     glDisable(GL_TEXTURE_2D)

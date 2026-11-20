@@ -1,6 +1,6 @@
 def AABBCollision(obj1, obj2):
     if leftEdgeCollision(obj1, obj2) and rightEdgeCollision(obj1, obj2):
-        if bottomEdgeCollision(obj1, obj2) and bottomEdgeCollision(obj1, obj2):
+        if upperEdgeCollision(obj1, obj2) and bottomEdgeCollision(obj1, obj2):
             return True
     return False
 

@@ -12,6 +12,4 @@ class Program:
         self.stateMachine.update(dt)
 
     def render(self):
-        glPushMatrix(); glScale(SCALE, SCALE, 1)
         self.stateMachine.render()
-        glPopMatrix()
