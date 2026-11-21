@@ -31,10 +31,12 @@ def main():
     glutSetKeyRepeat(GLUT_KEY_REPEAT_OFF)
     glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA)
     glutInitWindowSize(math.floor(WIN_WIDTH), math.floor(WIN_HEIGHT))
+    glutInitWindowPosition(720, 10)
     glutCreateWindow(b"OpenGL")
     
     init()
     
+    glutIgnoreKeyRepeat(1)
     glutKeyboardFunc(keyboard_pressed)
     glutKeyboardUpFunc(keyboard_released)
     glutSpecialFunc(skeyboard_pressed)

@@ -1,4 +1,5 @@
 from OpenGL.GL import *
+from Utils.classes.Texture import Texture
 import math
 
 def rectangle(x, y, width, height, color=[1, 1, 1]):
@@ -30,12 +31,15 @@ def polygon(verticies):
         glVertex2f(vx, vy)
     glEnd()
     
-def draw(texture, x, y):
+def draw(texture: Texture, x, y, r=0, sx=1, sy=1):
     glEnable(GL_TEXTURE_2D)
     glBindTexture(GL_TEXTURE_2D, texture.id)
     
     glEnable(GL_BLEND)
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)
+    
+    glPushMatrix()
+    glRotate(r, 0, 0, 1); glScale(sx, sy, 1) 
     
     glBegin(GL_QUADS)
     glTexCoord2f(0.0, 0.0); glVertex2f(x, y)  # Top-left
@@ -45,3 +49,6 @@ def draw(texture, x, y):
     glEnd()
 
     glDisable(GL_TEXTURE_2D)
+    
+    glPopMatrix()
+

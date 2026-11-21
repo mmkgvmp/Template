@@ -15,7 +15,7 @@ keysPressed = set()
 keysReleased = set()
 keysDown = set()
 
-GRAVITY = 0.24
+GRAVITY = 0.125
 
 from Utils.modules.z_modules import *
 from Utils.classes.z_classes import *
@@ -23,8 +23,12 @@ from Utils.classes.z_classes import *
 textures = None
 
 from Classes.Bird import Bird
-from States.PlayState import PlayState
+from Classes.Pipe import Pipe
+from Classes.PipePair import PipePair
 
+from States.PlayState import PlayState
+from States.StartState import StartState
+from States.GameOverState import GameOverState
 
 def initTextures():
     return {
