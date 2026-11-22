@@ -8,10 +8,13 @@ class Program:
         self.stateMachine.change('play')
 
     def update(self, dt): 
+        global groundX, BackgroundX
+        groundX = (groundX - GROUND_VELOCITY) % -168
+        BackgroundX = (BackgroundX - BACKGROUND_VELOCITY) % -144
         if keyboard.wasPressed('\x1b'): glutLeaveMainLoop()
         self.stateMachine.update(dt)
 
     def render(self): 
-        graphics.draw(TEXTURES['background'], 0, 0)
+        graphics.draw(TEXTURES['background'], math.floor(BackgroundX+0.5), 0)
         self.stateMachine.render()
-        graphics.draw(TEXTURES['ground'], 0, VIR_HEIGHT-TEXTURES['ground'].height)
+        graphics.draw(TEXTURES['ground'], groundX, VIR_HEIGHT-TEXTURES['ground'].height)

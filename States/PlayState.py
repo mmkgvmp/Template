@@ -10,7 +10,7 @@ class PlayState(BaseState):
             PipePair(VIR_WIDTH*2+96*2, randint(80, VIR_HEIGHT-86)) 
         ]
         self.maxPipePairX = self.pipePairs[2].x
-     
+    
     def update(self, dt):
         self.bird.update(dt)
         self.maxPipePairX = max(self.pipePairs[0].x, self.pipePairs[1].x, self.pipePairs[2].x)
@@ -22,7 +22,7 @@ class PlayState(BaseState):
                 pipePair.x = self.maxPipePairX + 96
                 pipePair.reset()
             
-            if self.bird.x - self.bird.width > pipePair.x and not pipePair.counted: 
+            if self.bird.x > pipePair.x + pipePair.width and not pipePair.counted: 
                 self.bird.score += 1
                 pipePair.counted = True
                 
@@ -35,4 +35,4 @@ class PlayState(BaseState):
     def render(self):
         self.bird.render()
         for pipePair in self.pipePairs: pipePair.render()
-        graphics.drawNumber(self.bird.score , VIR_WIDTH/2 , 35)
+        graphics.drawNumber(self.bird.score , VIR_WIDTH/2-1 , 35)
