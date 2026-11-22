@@ -28,10 +28,24 @@ from Classes.PipePair import PipePair
 
 from States.PlayState import PlayState
 from States.StartState import StartState
+from States.GetReadyState import GetReadyState
 from States.GameOverState import GameOverState
 
 def initTextures():
     return {
         'ground' :          Texture("Graphics/ground.png"),
         'background' :      Texture("Graphics/background/background.png"),
+        'numbers':
+            [
+                Texture('Graphics/numbers/0.png'),
+                Texture('Graphics/numbers/1.png'),
+                Texture('Graphics/numbers/2.png'),
+                Texture('Graphics/numbers/3.png'),
+                Texture('Graphics/numbers/4.png'),
+                Texture('Graphics/numbers/5.png'),
+                Texture('Graphics/numbers/6.png'),
+                Texture('Graphics/numbers/7.png'),
+                Texture('Graphics/numbers/8.png'),
+                Texture('Graphics/numbers/9.png')
+            ]
     }
