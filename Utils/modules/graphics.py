@@ -1,6 +1,5 @@
-from OpenGL.GL import *
-from Utils.classes.Texture import Texture
-import math
+from Dependencies import *
+from assets import TEXTURES
 
 def rectangle(x, y, width, height, color=[1, 1, 1]):
     glColor3f(*color)
@@ -31,7 +30,7 @@ def polygon(verticies):
         glVertex2f(vx, vy)
     glEnd()
     
-def draw(texture: Texture, x, y, r=0, sx=1, sy=1):
+def draw(texture, x, y, r=0, sx=1, sy=1):
     glEnable(GL_TEXTURE_2D)
     glBindTexture(GL_TEXTURE_2D, texture.id)
     
@@ -52,3 +51,24 @@ def draw(texture: Texture, x, y, r=0, sx=1, sy=1):
     
     glPopMatrix()
 
+def drawNumber(n, x, y):
+    score_numbers = TEXTURES['score_numbers']    
+    width = 0
+    
+    number = n
+    while True:
+        digit = number%10
+        width += score_numbers[digit].width
+        number //= 10
+        if number == 0: break
+
+    number = n
+    offset = width/2 - score_numbers[n%10].width/2
+    while True:
+        digit = number%10
+        number //= 10
+
+        draw(score_numbers[digit], x+offset, y)
+        offset -= score_numbers[number%10].width
+        
+        if number == 0: return

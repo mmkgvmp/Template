@@ -24,7 +24,7 @@ class Bird:
         self.vy = min(self.vy+GRAVITY, 5)
         self.y += self.vy
 
-        if keyboard.wasPressed('\x20'): self.vy = self.jumpVelocity
+        if keyboard.wasPressed(' '): self.vy = self.jumpVelocity
 
     
     def render(self):

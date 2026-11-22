@@ -2,8 +2,6 @@ from Dependencies import *
 
 class Program:
     def __init__(self):
-        global textures
-        textures = initTextures()
         self.stateMachine = StateMachine({
             'play': lambda s: PlayState(s),
         })
@@ -14,6 +12,6 @@ class Program:
         self.stateMachine.update(dt)
 
     def render(self): 
-        graphics.draw(textures['background'], 0, 0)
+        graphics.draw(TEXTURES['background'], 0, 0)
         self.stateMachine.render()
-        graphics.draw(textures['ground'], 0, VIR_HEIGHT-textures['ground'].height)
+        graphics.draw(TEXTURES['ground'], 0, VIR_HEIGHT-TEXTURES['ground'].height)

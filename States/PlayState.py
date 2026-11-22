@@ -10,7 +10,7 @@ class PlayState(BaseState):
             PipePair(VIR_WIDTH*2+96*2, randint(80, VIR_HEIGHT-86)) 
         ]
         self.maxPipePairX = self.pipePairs[2].x
-    
+     
     def update(self, dt):
         self.bird.update(dt)
         self.maxPipePairX = max(self.pipePairs[0].x, self.pipePairs[1].x, self.pipePairs[2].x)
@@ -31,7 +31,8 @@ class PlayState(BaseState):
                 
         if self.bird.y < 0 or self.bird.y+self.bird.height > VIR_HEIGHT-56: 
             glutLeaveMainLoop()
-                
+
     def render(self):
         self.bird.render()
         for pipePair in self.pipePairs: pipePair.render()
+        graphics.drawNumber(self.bird.score , VIR_WIDTH/2 , 35)

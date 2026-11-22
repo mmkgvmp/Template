@@ -9,7 +9,7 @@ class PipePair:
         
         self.width = self.sprite.width
         self.height = self.sprite.height
-        
+
         self.counted = False
         self.vx = 1
         
@@ -27,6 +27,7 @@ class PipePair:
         y = randint(80, VIR_HEIGHT-86)
         self.pipes['bottom'].y = y
         self.pipes['upper'].y = y-self.height-self.gap
+        self.counted = False
     
     def render(self): 
         self.pipes['bottom'].render(1)

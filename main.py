@@ -1,13 +1,17 @@
 from Dependencies import *
 from program import Program
+from assets import *
 
 program = None
 canvas = None
 
 def init():
-    global program, canvas
+    global program, canvas, textures
     canvas = Canvas(VIR_WIDTH, VIR_HEIGHT)
     program = Program()
+    
+    textures = initTextures()
+    
     
 def timer(dt):
     program.update(1/dt)
@@ -27,6 +31,7 @@ def display():
     glutSwapBuffers()
 
 def main():
+    global textures
     glutInit()
     glutSetKeyRepeat(GLUT_KEY_REPEAT_OFF)
     glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA)
@@ -34,6 +39,7 @@ def main():
     glutInitWindowPosition(720, 10)
     glutCreateWindow(b"OpenGL")
     
+    initTextures()
     init()
     
     glutIgnoreKeyRepeat(1)
