@@ -5,9 +5,12 @@ TEXTURES = {}
 def initTextures():
     TEXTURES.update({
         'ground' :          Texture("Graphics/ground.png"),
-        'background' :      Texture("Graphics/background/background.png"),
+        'background-day' :      Texture("Graphics/background/background-day.png"),
+        'background-night' :      Texture("Graphics/background/background-night.png"),
         'score_numbers':
             [
                 Texture(f'Graphics/numbers/{i}.png') for i in range(10)
-            ]
+            ],
+        'gameover-text': Texture('Graphics/ui-text/gameover.png'),
+        'scoreboard': Texture('Graphics/scoreboard.png')
     })

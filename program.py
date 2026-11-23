@@ -15,6 +15,6 @@ class Program:
         self.stateMachine.update(dt)
 
     def render(self): 
-        graphics.draw(TEXTURES['background'], math.floor(BackgroundX+0.5), 0)
+        graphics.draw(TEXTURES['background-day'], math.floor(BackgroundX+0.5), 0)
         self.stateMachine.render()
         graphics.draw(TEXTURES['ground'], groundX, VIR_HEIGHT-TEXTURES['ground'].height)
