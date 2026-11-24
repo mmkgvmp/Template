@@ -16,15 +16,15 @@ keysDown = set()
 
 GRAVITY = 0.125
 
+Globals = {
+    'scroll' : False
+}
+
 GROUND_VELOCITY = 1
 groundX = 0
-groundScroll = False
 
 BACKGROUND_VELOCITY = 0.5
 BackgroundX = 0
-backgroundScroll = False
-
-textures = None
 
 from Utils.classes.BaseState import BaseState
 from Utils.classes.Texture import Texture

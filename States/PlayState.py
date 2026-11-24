@@ -11,6 +11,9 @@ class PlayState(BaseState):
         ]
         self.maxPipePairX = self.pipePairs[2].x
     
+    def enter(self, paramas = {}):
+        Globals['scroll'] = True
+    
     def update(self, dt):
         self.bird.update(dt)
         self.maxPipePairX = max(self.pipePairs[0].x, self.pipePairs[1].x, self.pipePairs[2].x)
@@ -27,12 +30,15 @@ class PlayState(BaseState):
                 pipePair.counted = True
                 
             for _, pipe in pipePair.pipes.items():
-                if physics.AABBCollision(self.bird, pipe): glutLeaveMainLoop()
+                if physics.AABBCollision(self.bird, pipe): self.die()
                 
         if self.bird.y < 0 or self.bird.y+self.bird.height > VIR_HEIGHT-56: 
-            glutLeaveMainLoop()
+            self.die()
 
     def render(self):
         self.bird.render()
         for pipePair in self.pipePairs: pipePair.render()
-        graphics.drawNumber(self.bird.score , VIR_WIDTH/2-1 , 35)
+        graphics.drawNumber(self.bird.score , VIR_WIDTH/2-4 , 35)
+        
+    def die(self):
+        self.stateMachine.change('ready')

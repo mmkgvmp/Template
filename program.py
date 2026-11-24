@@ -3,16 +3,20 @@ from Dependencies import *
 class Program:
     def __init__(self):
         self.stateMachine = StateMachine({
+            'ready': lambda s: GetReadyState(s),
             'play': lambda s: PlayState(s),
         })
-        self.stateMachine.change('play')
+        self.stateMachine.change('ready')
 
     def update(self, dt): 
         global groundX, BackgroundX
-        groundX = (groundX - GROUND_VELOCITY) % -168
-        BackgroundX = (BackgroundX - BACKGROUND_VELOCITY) % -144
+        if Globals['scroll']: 
+            groundX = (groundX - GROUND_VELOCITY) % -168
+            BackgroundX = (BackgroundX - BACKGROUND_VELOCITY) % -144
+
         if keyboard.wasPressed('\x1b'): glutLeaveMainLoop()
         self.stateMachine.update(dt)
+        
 
     def render(self): 
         graphics.draw(TEXTURES['background-day'], math.floor(BackgroundX+0.5), 0)
