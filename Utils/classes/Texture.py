@@ -4,6 +4,7 @@ from OpenGL.GL import *
 class Texture:
     def __init__(self, image_path):
         self.image = Image.open(image_path).convert("RGBA")
+        self.image = self.image.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
         self.imageData = self.image.tobytes()
         self.width, self.height = self.image.size
         self.id = glGenTextures(1)

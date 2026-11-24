@@ -5,6 +5,8 @@ class Bird:
         self.x = x
         self.y = y
         
+        self.r = 0
+        
         self.jumpVelocity = -2.3
         self.vy = 0
         
@@ -28,4 +30,4 @@ class Bird:
 
     
     def render(self):
-        graphics.draw(self.currentSprite, self.x, math.floor(self.y+0.5))
+        graphics.draw(self.currentSprite, self.x, math.floor(self.y+0.5), self.r)
