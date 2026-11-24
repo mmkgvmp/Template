@@ -3,11 +3,11 @@ from Dependencies import *
 class Program:
     def __init__(self):
         self.stateMachine = StateMachine({
+            'start': lambda s: StartState(s),
             'ready': lambda s: GetReadyState(s),
             'play': lambda s: PlayState(s),
         })
-        self.stateMachine.change('ready')
-
+        self.stateMachine.change('start')
     def update(self, dt): 
         global groundX, BackgroundX
         if Globals['scroll']: 

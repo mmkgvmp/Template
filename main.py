@@ -47,10 +47,11 @@ def main():
     glutKeyboardUpFunc(keyboard_released)
     glutSpecialFunc(skeyboard_pressed)
     glutSpecialUpFunc(skeyboard_released)
+    glutMouseFunc(mouse_click)         
     glutTimerFunc(16, timer, 60)
     glutDisplayFunc(display)
-    glutMainLoop()
-    
+    glutMainLoop()   
+                    
 def keyboard_pressed(key, x, y):  
     if key == b',': return
     keysPressed.add(key.decode().lower())
@@ -70,5 +71,11 @@ def skeyboard_released(key, x, y):
     if key == b',': return
     keysReleased.add(key)
     keysDown.remove(key)
+
+def mouse_click(button, state, x, y):
+    if button == GLUT_LEFT_BUTTON:
+        Globals['mouse'] = (x / SCALE, y / SCALE, state == GLUT_DOWN)
+
+
 
 main()

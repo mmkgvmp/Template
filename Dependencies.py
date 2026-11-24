@@ -17,8 +17,8 @@ keysDown = set()
 GRAVITY = 0.125
 
 Globals = {
-    'scroll' : False
-}
+  'scroll': False, 'mouse': None
+  }
 
 GROUND_VELOCITY = 1
 groundX = 0
