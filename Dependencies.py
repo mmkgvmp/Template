@@ -1,5 +1,6 @@
 import math
 from random import * 
+from operator import *
 
 from OpenGL.GL import *
 from OpenGL.GLU import *
@@ -7,7 +8,7 @@ from OpenGL.GLUT import *
 
 SCALE = 3
 
-VIR_WIDTH, VIR_HEIGHT = 144, 256 
+VIR_WIDTH, VIR_HEIGHT = 288, 256 
 WIN_WIDTH, WIN_HEIGHT = VIR_WIDTH*SCALE, VIR_HEIGHT*SCALE
 
 keysPressed = set()
@@ -35,13 +36,13 @@ import Utils.modules.keyboard as keyboard
 import Utils.modules.physics as physics
 import Utils.modules.graphics as graphics
 
-from Classes.Bird import Bird
+from assets import TEXTURES
+
 from Classes.Pipe import Pipe
 from Classes.PipePair import PipePair
+from Classes.Bird import Bird
 
 from States.PlayState import PlayState
 from States.StartState import StartState
 from States.GetReadyState import GetReadyState
 from States.GameOverState import GameOverState 
-
-from assets import TEXTURES

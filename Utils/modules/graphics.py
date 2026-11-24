@@ -52,8 +52,8 @@ def draw(texture, x, y, r=0, sx=1, sy=1):
     
     glPopMatrix()
 
-def drawNumber(n, x, y):
-    score_numbers = TEXTURES['score_numbers']    
+def drawNumber(n, socreFont, x, y):
+    score_numbers = socreFont  
     width = 0
     
     number = n
