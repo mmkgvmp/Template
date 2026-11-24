@@ -5,6 +5,8 @@ class Program:
         self.stateMachine = StateMachine({
             'ready': lambda s: GetReadyState(s),
             'play': lambda s: PlayState(s),
+            'play2score': lambda s: Play2OverState(s),
+            'score': lambda s: ScoreState(s),
         })
         self.stateMachine.change('ready')
 

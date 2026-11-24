@@ -45,4 +45,5 @@ from Classes.Bird import Bird
 from States.PlayState import PlayState
 from States.StartState import StartState
 from States.GetReadyState import GetReadyState
-from States.GameOverState import GameOverState 
+from States.ScoreState import ScoreState
+from States.Play2OverState import Play2OverState 

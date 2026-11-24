@@ -28,7 +28,7 @@ class Bird:
         self.width = self.currentSprite.width
         self.height = self.currentSprite.height
         
-    def update(self, dt, pipePairs : list[PipePair]):
+    def update(self, dt, pipePairs : list[PipePair] = None):
         self.vy = min(self.vy+GRAVITY, 5)
         self.y += self.vy
   
@@ -57,4 +57,6 @@ class Bird:
         
     def render(self):
         graphics.draw(self.currentSprite, self.x, math.floor(self.y+0.5), self.r)
-        graphics.drawNumber(self.score, TEXTURES['numbers-small'], self.x, math.floor(self.y+0.5))
+        if not self.isDead:
+            graphics.drawNumber(self.score, TEXTURES['numbers-small'], 
+                                self.x+self.width, math.floor(self.y-5+0.5))

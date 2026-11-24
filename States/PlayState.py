@@ -21,8 +21,11 @@ class PlayState(BaseState):
         Globals['scroll'] = True
     
     def update(self, dt):
-        if self.allPlayersDied():
-            self.stateMachine.change('ready', {'players' : self.players})
+        if self._all_players_died():
+            self.stateMachine.change('play2score', {
+                'players' : self.players,
+                'pipePairs' : self.pipePairs
+            })
         
         self.maxPipePairX = max(self.pipePairs, key=attrgetter('x')).x
 
@@ -36,10 +39,10 @@ class PlayState(BaseState):
                 pipePair.reset()
             
     def render(self):
-        for player in self.players: player.render()
         for pipePair in self.pipePairs: pipePair.render()
+        for player in self.players: player.render()
         
-    def allPlayersDied(self):
+    def _all_players_died(self):
         for player in self.players:
             if not player.isDead:
                 return False
