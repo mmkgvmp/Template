@@ -19,9 +19,9 @@ class ScoreState(BaseState):
         for player in self.players: player.render()
         graphics.draw(TEXTURES['scoreboard'], x, y)
         graphics.drawNumber(self.players[0].score, TEXTURES['numbers-medium'], 
-                            x+37, y+35)
+                            x+36, y+35)
         graphics.drawNumber(self.players[1].score, TEXTURES['numbers-medium'], 
-                            x+69, y+35)
+                            x+68, y+35)
         
         if self.players[0].score > self.players[1].score:
             graphics.draw(TEXTURES['crown'], x+33, y+10)

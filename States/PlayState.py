@@ -17,9 +17,6 @@ class PlayState(BaseState):
         
         self.maxPipePairX = self.pipePairs[len(self.pipePairs)-1].x
     
-    def enter(self, paramas = {}):
-        Globals['scroll'] = True
-    
     def update(self, dt):
         if self._all_players_died():
             self.stateMachine.change('play2score', {

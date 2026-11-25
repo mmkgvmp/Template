@@ -69,7 +69,7 @@ def drawNumber(n, socreFont, x, y):
         digit = number%10
         number //= 10
 
-        draw(score_numbers[digit], x+offset, y)
+        draw(score_numbers[digit], math.ceil(x+offset), y)
         offset -= score_numbers[number%10].width
         
         if number == 0: return
