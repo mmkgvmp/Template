@@ -34,8 +34,8 @@ class Bird:
   
         if not self.isDead:
             if keyboard.wasPressed(self.actionKey):
-                self.vy = self.jumpVelocity
-                
+                self.jump()
+                                
             for pipePair in pipePairs:
                 pipePair.counted.setdefault(self.id, False)
                     
@@ -54,11 +54,12 @@ class Bird:
             if self.y+self.height > VIR_HEIGHT-56: 
                 self.vy = 0
                 self.y = VIR_HEIGHT-56 - self.height
-        
+    
+    def jump(self):
+        self.vy = self.jumpVelocity    
+    
     def render(self):
         graphics.draw(self.currentSprite, self.x, math.floor(self.y+0.5), self.r)
         if not self.isDead:
             graphics.drawNumber(self.score, TEXTURES['numbers-small'], 
-                                self.x+self.width, math.floor(self.y-5
-                                                              
-                                                              +0.5))
+                                self.x+self.width, self.y-5)

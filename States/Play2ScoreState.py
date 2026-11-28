@@ -1,6 +1,6 @@
 from Dependencies import *
 
-class Play2OverState(BaseState):
+class Play2ScoreState(BaseState):
     def enter(self, paramas={}):
         Globals['scroll'] = False
         self.players = paramas['players']

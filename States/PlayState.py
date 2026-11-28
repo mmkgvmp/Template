@@ -1,6 +1,14 @@
 from Dependencies import *
 
 class PlayState(BaseState):
+    def enter(self, paramas={}):
+        self.players = [
+            Bird(15, 122, 'yellow', Globals['p1']),
+            Bird(42, 122, 'blue', Globals['p2'])
+        ]
+        
+        for player in self.players: player.jump()
+    
     def __init__(self, stateMachine=None):
         super().__init__(stateMachine)
         self.pipePairs = [
@@ -8,11 +16,6 @@ class PlayState(BaseState):
             PipePair(VIR_WIDTH*1+96, randint(80, VIR_HEIGHT-86)), 
             PipePair(VIR_WIDTH*1+96*2, randint(80, VIR_HEIGHT-86)),
             PipePair(VIR_WIDTH*1+96*3, randint(80, VIR_HEIGHT-86)) 
-        ]
-        
-        self.players = [
-            Bird(15, 122, 'yellow', 'f'),
-            Bird(42, 122, 'blue', 'k')
         ]
         
         self.maxPipePairX = self.pipePairs[len(self.pipePairs)-1].x

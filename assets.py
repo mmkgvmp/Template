@@ -19,8 +19,17 @@ def initTextures():
                 Texture(f'Graphics/numbers/numbers-small/{i}.png') for i in range(10)
             ],
         
-        'gameover-text': Texture('Graphics/ui-text/gameover.png'),
-        'scoreboard':    Texture('Graphics/scoreboard.png'),
+        'gameover-text':  Texture('Graphics/ui-text/gameover.png'),
+        'get-ready-text': Texture('Graphics/ui-text/get-ready.png'),
+        'name-text':      Texture('Graphics/ui-text/name.png'),
+        'fire-text':      Texture('Graphics/ui-text/fire.png'),
+        'ready':           Texture('Graphics/ui-text/ready.png'),
+        'not-ready':           Texture('Graphics/ui-text/not-ready.png'),
         
-        'crown':         Texture('Graphics/crown.png')
+        
+        'play-button':    Texture('Graphics/buttons/play-button.png'),
+        
+        'scoreboard':     Texture('Graphics/scoreboard.png'),
+        
+        'crown':          Texture('Graphics/crown.png')
     })

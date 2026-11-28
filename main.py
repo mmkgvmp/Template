@@ -14,10 +14,13 @@ def init():
     
     
 def timer(dt):
+    Tween.update(1/dt)
     program.update(1/dt)
     glutPostRedisplay()
     keysPressed.clear()
     keysReleased.clear()
+    mousePressed.clear()
+    mouseReleased.clear()
     glutTimerFunc(16, timer, dt)
 
 def display():
@@ -47,6 +50,7 @@ def main():
     glutKeyboardUpFunc(keyboard_released)
     glutSpecialFunc(skeyboard_pressed)
     glutSpecialUpFunc(skeyboard_released)
+    glutMouseFunc(mouse_click)  
     glutTimerFunc(16, timer, 60)
     glutDisplayFunc(display)
     glutMainLoop()
@@ -70,5 +74,13 @@ def skeyboard_released(key, x, y):
     if key == b',': return
     keysReleased.add(key)
     keysDown.remove(key)
+
+def mouse_click(button, state, x, y):
+    Globals['mouse'] = (x / SCALE, y / SCALE)
+    if state == GLUT_DOWN:
+        mousePressed.add(button)
+    elif state == GLUT_UP:
+        mouseReleased.add(button)
+    
 
 main()

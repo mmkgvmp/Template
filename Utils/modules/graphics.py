@@ -1,8 +1,8 @@
 from Dependencies import *
 from assets import TEXTURES
 
-def rectangle(x, y, width, height, color=[1, 1, 1]):
-    glColor3f(*color)
+def rectangle(x, y, width, height, color=[1, 1, 1, 1]):
+    glColor4f(*color)
     glBegin(GL_QUADS)
     
     glVertex2f(x, y)
@@ -38,14 +38,16 @@ def draw(texture, x, y, r=0, sx=1, sy=1):
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)
     
     glPushMatrix()
-    glTranslate(x, y, 0); glRotate(r, 0, 0, 1); glTranslate(-x, -y, 0)
+    glTranslate(x+texture.width/2, y+texture.height/2, 0) 
+    glRotate(r, 0, 0, 1) 
+    glTranslate(-x-texture.width/2, -y-texture.height/2, 0)
     glScale(sx, sy, 1) 
     
     glBegin(GL_QUADS)
-    glTexCoord2f(0.0, 0.0); glVertex2f(x, y+texture.height)  
-    glTexCoord2f(1.0, 0.0); glVertex2f(x+texture.width, y+texture.height)  
-    glTexCoord2f(1.0, 1.0); glVertex2f(x+texture.width, y)  
-    glTexCoord2f(0.0, 1.0); glVertex2f(x, y)  
+    glTexCoord2f(0.0, 0.0); glVertex2f(math.floor(x), math.floor(y+texture.height))  
+    glTexCoord2f(1.0, 0.0); glVertex2f(math.floor(x+texture.width), math.floor(y+texture.height))  
+    glTexCoord2f(1.0, 1.0); glVertex2f(math.floor(x+texture.width), math.floor(y))  
+    glTexCoord2f(0.0, 1.0); glVertex2f(math.floor(x), math.floor(y))  
     glEnd()
 
     glDisable(GL_TEXTURE_2D)
