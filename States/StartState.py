@@ -5,40 +5,26 @@ class StartState(BaseState):
         super().__init__(stateMachine)
         self.timer = 0
         self.birds = [
-            {
-                'image': Texture('Graphics/flappy-yellow/flappy-yellow_1.png'),
-                'x' : 15,
-                'y' : 122,
-                'amount' : 0
-            },
-            {
-                'image': Texture('Graphics/flappy-blue/flappy-blue_1.png'),
-                'x' : 42,
-                'y' : 122,
-                'amount': 0
-            }
+            Bird(15, 122, 'yellow', Globals['p1']),
+            Bird(42, 122, 'Blue', Globals['p2'])
         ]
+        for bird in self.birds: bird.state = 'prop'
         
-        self.startButton = Button(VIR_WIDTH/2-25, VIR_HEIGHT/2-14, TEXTURES['play-button'],
-                                  self._go)
+        self.startButton = Button(VIR_WIDTH/2-25, VIR_HEIGHT/2-14, TEXTURES['play-button'])
+        
     def update(self, dt):
-        if keyboard.wasPressed(' '):
-            self._go()
-            
         self.timer += dt
-        for bird in self.birds:
-            bird['amount'] = math.sin(bird['x']+self.timer*6)*3
-
-        self.startButton.update(dt)
         
-    def _go(self):
-        self.stateMachine.change('ready', {
-            'birds' : self.birds,
-            'timer' : self.timer
-        })
-    
+        if keyboard.wasPressed(' ') or self.startButton.isPressed():
+            Flux.to(Globals, 'transition_alpha', 1, 0.5).onComplete(lambda: 
+                self.stateMachine.change('ready', {
+                    'birds' : self.birds
+                })
+            )
+                        
+        self.startButton.update(dt)
+
     def render(self): 
-        for bird in self.birds:
-            graphics.draw(bird['image'], bird['x'], bird['y']+bird['amount'])
+        for bird in self.birds: bird.render(math.sin(bird.x+self.timer*6)*3)
         graphics.draw(TEXTURES['name-text'], VIR_WIDTH/2-TEXTURES['name-text'].width/2, 20)
         self.startButton.render()

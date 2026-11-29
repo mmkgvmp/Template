@@ -12,9 +12,7 @@ def init():
     
     textures = initTextures()
     
-    
 def timer(dt):
-    Tween.update(1/dt)
     program.update(1/dt)
     glutPostRedisplay()
     keysPressed.clear()
@@ -40,7 +38,7 @@ def main():
     glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA)
     glutInitWindowSize(math.floor(WIN_WIDTH), math.floor(WIN_HEIGHT))
     glutInitWindowPosition(10, 10)
-    glutCreateWindow(b"OpenGL")
+    glutCreateWindow(b"Flappy VS.")
     
     initTextures()
     init()

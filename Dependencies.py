@@ -20,11 +20,15 @@ mouseReleased = set()
 
 GRAVITY = 0.125
 
+from Utils.modules.tween import *
+
 Globals = {
     'scroll': True, 'mouse': None,
     'p1' : 'f', 'p2' : 'k',
     'transition_alpha' : 0
 }
+
+Flux = TweenManager()
 
 GROUND_VELOCITY = 1
 groundX = 0
@@ -36,7 +40,6 @@ from Utils.classes.Texture import Texture
 import Utils.modules.graphics as graphics
 
 from Utils.classes.BaseState import BaseState
-from Utils.classes.Tween import Tween
 
 import Utils.modules.mouse as mouse
 from Utils.classes.Button import Button

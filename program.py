@@ -13,13 +13,14 @@ class Program:
 
     def update(self, dt): 
         global groundX, BackgroundX
+        if mouse.wasPressed('\x1b'): glutLeaveMainLoop()
+        
         if Globals['scroll']: 
             groundX = (groundX - GROUND_VELOCITY) % -168
             BackgroundX = (BackgroundX - BACKGROUND_VELOCITY) % -144
 
-        if mouse.wasPressed(' '): glutLeaveMainLoop()
         self.stateMachine.update(dt)
-        
+        Flux.update(dt)
 
     def render(self): 
         graphics.draw(TEXTURES['background-day'], math.floor(BackgroundX+0.5), 0)
