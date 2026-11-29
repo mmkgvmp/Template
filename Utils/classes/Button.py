@@ -1,10 +1,9 @@
 from Dependencies import *
 
 class Button:
-    def __init__(self, x, y, texture, action):
+    def __init__(self, x, y, texture):
         self.x = x
         self.y = y
-        self.action = action
         
         self.pressed = False
         
@@ -19,14 +18,14 @@ class Button:
         return self.y + self.height >= Globals['mouse'][1] >= self.y
     
     def update(self, dt):
+        if mouse.wasReleased(0):
+            self.pressed = False
+        
         if mouse.wasPressed(0):
             if self._x_axis_check() and self._y_axis_check(): 
                 self.pressed = True
-            else:
-                self.pressed = False
         
-        if mouse.wasReleased(0) and self.pressed:
-            self.action()
+    def isPressed(self): return mouse.wasReleased(0) and self.pressed
     
     def render(self):
         y = self.y if not self.pressed else self.y+3

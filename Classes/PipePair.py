@@ -5,7 +5,7 @@ class PipePair:
         self.sprite = Texture("Graphics/green-pipes/green-pipes.png")
         self.x = x
         self.y = y
-        self.gap = 50
+        self.gap = 49
         
         self.width = self.sprite.width
         self.height = self.sprite.height

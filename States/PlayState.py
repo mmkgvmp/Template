@@ -2,12 +2,11 @@ from Dependencies import *
 
 class PlayState(BaseState):
     def enter(self, paramas={}):
-        self.players = [
-            Bird(15, 122, 'yellow', Globals['p1']),
-            Bird(42, 122, 'blue', Globals['p2'])
-        ]
+        self.players = paramas['birds']
         
-        for player in self.players: player.jump()
+        for player in self.players: 
+            player.state = 'controllable'
+            player.jump()
     
     def __init__(self, stateMachine=None):
         super().__init__(stateMachine)
@@ -44,7 +43,7 @@ class PlayState(BaseState):
         
     def _all_players_died(self):
         for player in self.players:
-            if not player.isDead:
+            if player.state == 'controllable':
                 return False
             
         return True
