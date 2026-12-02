@@ -5,5 +5,3 @@ def wasPressed(button):
 
 def wasReleased(button):
     return button in mouseReleased
-
-    

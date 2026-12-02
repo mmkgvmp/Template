@@ -7,6 +7,7 @@ class GetReadyState(BaseState):
         
         self.birds = paramas['birds']
         for bird in self.birds: bird.reset()
+        for bird in self.birds: bird.animation.speed = 1
 
     def __init__(self, stateMachine=None):
         super().__init__(stateMachine)
@@ -21,6 +22,7 @@ class GetReadyState(BaseState):
 
     def update(self, dt): 
         self.timer += dt
+        for bird in self.birds: bird.animation.update(dt)
             
         if keyboard.wasPressed(Globals['p1']):
             self.p1Ready = True

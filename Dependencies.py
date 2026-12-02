@@ -30,13 +30,14 @@ Globals = {
 
 Flux = TweenManager()
 
-GROUND_VELOCITY = 1
+GROUND_VELOCITY = 1.0
 groundX = 0
 
 BACKGROUND_VELOCITY = 0.5
 BackgroundX = 0
 
 from Utils.classes.Texture import Texture
+from Utils.classes.Animation import Animation
 import Utils.modules.graphics as graphics
 
 from Utils.classes.BaseState import BaseState

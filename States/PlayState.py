@@ -11,10 +11,10 @@ class PlayState(BaseState):
     def __init__(self, stateMachine=None):
         super().__init__(stateMachine)
         self.pipePairs = [
-            PipePair(VIR_WIDTH*1, randint(80, VIR_HEIGHT-86)),
-            PipePair(VIR_WIDTH*1+96, randint(80, VIR_HEIGHT-86)), 
-            PipePair(VIR_WIDTH*1+96*2, randint(80, VIR_HEIGHT-86)),
-            PipePair(VIR_WIDTH*1+96*3, randint(80, VIR_HEIGHT-86)) 
+            PipePair(VIR_WIDTH*1.5, randint(80, VIR_HEIGHT-86)),
+            PipePair(VIR_WIDTH*1.5+96, randint(80, VIR_HEIGHT-86)), 
+            PipePair(VIR_WIDTH*1.5+96*2, randint(80, VIR_HEIGHT-86)),
+            PipePair(VIR_WIDTH*1.5+96*3, randint(80, VIR_HEIGHT-86)) 
         ]
         
         self.maxPipePairX = self.pipePairs[len(self.pipePairs)-1].x

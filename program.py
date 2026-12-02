@@ -13,7 +13,7 @@ class Program:
 
     def update(self, dt): 
         global groundX, BackgroundX
-        if mouse.wasPressed('\x1b'): glutLeaveMainLoop()
+        if keyboard.wasPressed('\x1b'): glutLeaveMainLoop()
         
         if Globals['scroll']: 
             groundX = (groundX - GROUND_VELOCITY) % -168
@@ -23,7 +23,7 @@ class Program:
         Flux.update(dt)
 
     def render(self): 
-        graphics.draw(TEXTURES['background-day'], math.floor(BackgroundX+0.5), 0)
+        graphics.draw(TEXTURES['background-day'], BackgroundX, 0)
         self.stateMachine.render()
         graphics.draw(TEXTURES['ground'], groundX, VIR_HEIGHT-TEXTURES['ground'].height)
         graphics.rectangle(0, 0, VIR_WIDTH, VIR_HEIGHT, [0, 0, 0, Globals['transition_alpha']])

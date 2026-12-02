@@ -38,9 +38,9 @@ def draw(texture, x, y, r=0, sx=1, sy=1):
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)
     
     glPushMatrix()
-    glTranslate(x+math.floor(texture.width/2), y+math.floor(texture.height/2), 0) 
+    glTranslate(math.floor(x+texture.width/2), math.floor(y+texture.height/2), 0) 
     glRotate(r, 0, 0, 1) 
-    glTranslate(-x-math.floor(texture.width/2), -y-math.floor(texture.height/2), 0)
+    glTranslate(-math.floor(x+texture.width/2), -math.floor(y+texture.height/2), 0)
     glScale(sx, sy, 1) 
     
     glBegin(GL_QUADS)

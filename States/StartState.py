@@ -6,14 +6,15 @@ class StartState(BaseState):
         self.timer = 0
         self.birds = [
             Bird(15, 122, 'yellow', Globals['p1']),
-            Bird(42, 122, 'Blue', Globals['p2'])
+            Bird(42, 122, 'blue', Globals['p2'])
         ]
-        for bird in self.birds: bird.state = 'prop'
+        for bird in self.birds: bird.state = 'dead'
         
         self.startButton = Button(VIR_WIDTH/2-25, VIR_HEIGHT/2-14, TEXTURES['play-button'])
         
     def update(self, dt):
         self.timer += dt
+        for bird in self.birds: bird.animation.update(dt)
         
         if keyboard.wasPressed(' ') or self.startButton.isPressed():
             Flux.to(Globals, 'transition_alpha', 1, 0.5).onComplete(lambda: 

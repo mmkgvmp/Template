@@ -63,4 +63,3 @@ class Canvas:
         glEnd()
         
         glDisable(GL_TEXTURE_2D)
-
