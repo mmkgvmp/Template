@@ -2,7 +2,7 @@ from Dependencies import *
 
 class PipePair:
     def __init__(self, x, y):
-        self.sprite = Texture("Graphics/green-pipes/green-pipes.png")
+        self.sprite = TEXTURES['pipe']
         self.x = x
         self.y = y
         self.gap = 49

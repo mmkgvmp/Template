@@ -33,8 +33,6 @@ class Canvas:
         glLoadIdentity()
         gluOrtho2D(0, self.width, self.height, 0)
         
-        glMatrixMode(GL_MODELVIEW)
-        glLoadIdentity()
         glColor3f(1, 1, 1)
         glClear(GL_COLOR_BUFFER_BIT)
         
@@ -45,8 +43,6 @@ class Canvas:
         glMatrixMode(GL_PROJECTION)
         glLoadIdentity()
         
-        glMatrixMode(GL_MODELVIEW)
-        glLoadIdentity()
         glClearColor(0, 0, 0, 1)
         glClear(GL_COLOR_BUFFER_BIT)
         

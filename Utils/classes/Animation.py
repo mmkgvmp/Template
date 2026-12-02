@@ -6,7 +6,6 @@ class Animation:
         self.duration = duration/1000
         self.speed = 1
         self.current = self.frames[0]
-        self.type = type
         
         self.noFrame = 0
         self.timer = 0

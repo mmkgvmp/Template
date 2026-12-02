@@ -32,7 +32,7 @@ class GetReadyState(BaseState):
         if self.p1Ready and self.p2Ready:
             self.readytimer += dt
             
-        if self.readytimer > 0.5:
+        if self.readytimer >= 0.5:
             self.stateMachine.change('play', {
                 'birds' : self.birds
             })

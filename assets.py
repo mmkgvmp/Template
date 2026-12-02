@@ -28,5 +28,10 @@ def initTextures():
         ],
         'flappy-blue' : [
                 Texture(f'Graphics/flappy-blue/flappy-blue_{i}.png') for i in range(3)
-        ]
+        ],
+        'flappy-red' : [
+                Texture(f'Graphics/flappy-red/flappy-red_{i}.png') for i in range(3)
+        ],
+        
+        'pipe' : Texture('Graphics/green-pipes/green-pipes.png')
     })

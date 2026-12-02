@@ -4,7 +4,7 @@ class Pipe:
     def __init__(self, x, y):
         self.x = x
         self.y = y
-        self.sprite = Texture("Graphics/green-pipes/green-pipes.png")
+        self.sprite = TEXTURES['pipe']
         
         self.width = self.sprite.width
         self.height = self.sprite.height

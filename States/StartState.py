@@ -8,7 +8,7 @@ class StartState(BaseState):
             Bird(15, 122, 'yellow', Globals['p1']),
             Bird(42, 122, 'blue', Globals['p2'])
         ]
-        for bird in self.birds: bird.state = 'dead'
+        for bird in self.birds: bird.state = 'prop'
         
         self.startButton = Button(VIR_WIDTH/2-25, VIR_HEIGHT/2-14, TEXTURES['play-button'])
         
