@@ -13,7 +13,7 @@ class Program:
 
     def update(self, dt): 
         global groundX, BackgroundX
-        if keyboard.wasPressed('\x1b'): glutLeaveMainLoop()
+        if keyboard.isDown('\x1b'): glutLeaveMainLoop()
         
         if Globals['scroll']: 
             groundX = (groundX - GROUND_VELOCITY) % -168
